@@ -78,7 +78,9 @@ public class TetravexController {
 
     @GetMapping("/rating")
     public String setRating(@RequestParam int value) {
-        ratingService.setRating(new Rating("tetravex", playerName, value, new Date()));
+        if (value >= 1 && value <= 5) {
+            ratingService.setRating(new Rating("tetravex", playerName, value, new Date()));
+        }
         return "redirect:/tetravex";
     }
 
@@ -86,6 +88,7 @@ public class TetravexController {
         model.addAttribute("scores", scoreService.getTopScores("tetravex"));
         model.addAttribute("comments", commentService.getComments("tetravex"));
         model.addAttribute("averageRating", ratingService.getAverageRating("tetravex"));
+        model.addAttribute("playerRating", ratingService.getRating("tetravex", playerName));
         model.addAttribute("isSolved", field.isSolved());
         model.addAttribute("playerName", playerName);
     }
@@ -93,8 +96,7 @@ public class TetravexController {
     public String getHtmlField() {
         StringBuilder sb = new StringBuilder();
 
-
-        sb.append("<table style='margin: 0 auto; border-collapse: separate; border-spacing: 10px;'>");
+        sb.append("<table class='tile-table'>");
         for (int row = 0; row < field.getRows(); row++) {
             sb.append("<tr>");
             for (int col = 0; col < field.getCols(); col++) {
@@ -102,13 +104,13 @@ public class TetravexController {
                 sb.append("<td>");
                 if (tile != null) {
                     sb.append("<div class='tile'>");
-                    sb.append("<div class='t'>" + tile.getTop() + "</div>");
-                    sb.append("<div class='r'>" + tile.getRight() + "</div>");
-                    sb.append("<div class='b'>" + tile.getBottom() + "</div>");
-                    sb.append("<div class='l'>" + tile.getLeft() + "</div>");
+                    sb.append("<div class='t'>").append(tile.getTop()).append("</div>");
+                    sb.append("<div class='r'>").append(tile.getRight()).append("</div>");
+                    sb.append("<div class='b'>").append(tile.getBottom()).append("</div>");
+                    sb.append("<div class='l'>").append(tile.getLeft()).append("</div>");
                     sb.append("</div>");
                 } else {
-                    sb.append("<div class='empty'>[ ]</div>");
+                    sb.append("<div class='empty'>◻</div>");
                 }
                 sb.append("</td>");
             }
@@ -116,19 +118,18 @@ public class TetravexController {
         }
         sb.append("</table>");
 
-
-        sb.append("<h3 style='margin-top:20px;'>Inventár dlaždíc</h3>");
-        sb.append("<div style='display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;'>");
+        sb.append("<h3 style='margin-top:20px;'>📦 Inventár dlaždíc</h3>");
+        sb.append("<div class='inventory-container'>");
         var inventory = field.getInventory();
         for (int i = 0; i < inventory.size(); i++) {
             var tile = inventory.get(i);
-            sb.append("<div style='text-align:center; border: 1px solid #ddd; padding: 10px; border-radius: 8px;'>");
-            sb.append("<span style='font-weight:bold; color:#3498db;'>ID: " + i + "</span>");
-            sb.append("<div class='tile' style='width:60px; height:60px; font-size:0.9em; margin-top:5px;'>");
-            sb.append("<div class='t'>" + tile.getTop() + "</div>");
-            sb.append("<div class='r'>" + tile.getRight() + "</div>");
-            sb.append("<div class='b'>" + tile.getBottom() + "</div>");
-            sb.append("<div class='l'>" + tile.getLeft() + "</div>");
+            sb.append("<div class='inventory-item'>");
+            sb.append("<div class='inventory-id'>ID: ").append(i).append("</div>");
+            sb.append("<div class='tile' style='width:70px; height:70px; font-size:0.85em;'>");
+            sb.append("<div class='t'>").append(tile.getTop()).append("</div>");
+            sb.append("<div class='r'>").append(tile.getRight()).append("</div>");
+            sb.append("<div class='b'>").append(tile.getBottom()).append("</div>");
+            sb.append("<div class='l'>").append(tile.getLeft()).append("</div>");
             sb.append("</div>");
             sb.append("</div>");
         }
