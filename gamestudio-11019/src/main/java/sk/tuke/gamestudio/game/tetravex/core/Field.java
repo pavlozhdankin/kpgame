@@ -86,7 +86,7 @@ public class Field {
     public int getScore() {
         if (state != GameState.SOLVED) return 0;
         long seconds = (System.currentTimeMillis() - startTime) / 1000;
-        return Math.max(10, (size * 100) - (int) seconds);
+        return Math.max(10, (size * size * 100) - (int) seconds * 2);
     }
 
     public int getSize() { return size; }
@@ -95,4 +95,5 @@ public class Field {
     public GameState getState() { return state; }
     public int getRows() { return size; }
     public int getCols() { return size; }
+    public long getStartTime() { return startTime; }
 }

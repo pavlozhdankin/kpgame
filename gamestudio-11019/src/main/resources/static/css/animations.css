@@ -114,9 +114,43 @@ h1.page-title {
     animation: fadeInUp 0.3s ease both;
 }
 
-/* ── Gradient shimmer on title ── */
+/* ── Shake (wrong move) ── */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    15%, 55%  { transform: translateX(-8px); }
+    35%, 75%  { transform: translateX(8px); }
+}
 
-/* ── Floating tile effect for inventory ── */
+.shake {
+    animation: shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ── Confetti fall ── */
+@keyframes confettiFall {
+    0%   { top: -20px; transform: rotate(0deg) translateX(0);    opacity: 1; }
+    100% { top: 100vh; transform: rotate(720deg) translateX(80px); opacity: 0; }
+}
+
+/* ── Tile placed pop-in ── */
+@keyframes tilePlaced {
+    0%   { transform: scale(0.65) rotate(-6deg); opacity: 0.5; }
+    60%  { transform: scale(1.1)  rotate(3deg); }
+    100% { transform: scale(1)    rotate(0deg); opacity: 1; }
+}
+
+.tile-place-anim {
+    animation: tilePlaced 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Timer danger pulse ── */
+.timer-danger {
+    animation: timerPulse 0.5s ease-in-out infinite !important;
+}
+
+@keyframes timerPulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.45; }
+}
 .inventory-item:hover .tile {
     animation: floatTile 1.2s ease-in-out infinite;
 }
